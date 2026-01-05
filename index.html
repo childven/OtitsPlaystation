@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otits Playstations - Sisa Waktu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5a4fcf;
+            --secondary: #00cec9;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --info: #0984e3;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --gray: #dfe6e9;
+            --dark-gray: #636e72;
+            --card-bg: #ffffff;
+            --body-bg: #f5f6fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #8a7cff;
+            --primary-dark: #7568e0;
+            --secondary: #00d8d6;
+            --dark: #f9f9f9;
+            --light: #2d3436;
+            --gray: #404040;
+            --dark-gray: #b2bec3;
+            --card-bg: #1e1e2e;
+            --body-bg: #121212;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            padding-bottom: 80px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid var(--gray);
+            font-size: 1rem;
+            background-color: var(--card-bg);
+            color: var(--dark);
+            transition: var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #00a085);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e6b450);
+            color: var(--dark);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #c02929);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, var(--info), #0870c1);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .time-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .time-btn {
+            padding: 12px;
+            background-color: var(--gray);
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .time-btn:hover, .time-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .sisa-waktu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .waktu-item {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .waktu-item:hover {
+            transform: translateX(5px);
+        }
+
+        .waktu-info {
+            flex: 1;
+        }
+
+        .waktu-nama {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .waktu-langganan {
+            display: inline-block;
+            background-color: rgba(0, 206, 201, 0.2);
+            color: var(--secondary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        .waktu-detail {
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .waktu-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .action-edit {
+            background-color: rgba(253, 203, 110, 0.2);
+            color: var(--warning);
+        }
+
+        .action-delete {
+            background-color: rgba(214, 48, 49, 0.2);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--dark-gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+
+        .history-section {
+            margin-top: 30px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .history-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: var(--gray);
+            color: var(--dark);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .history-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .history-item {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--success);
+            transition: var(--transition);
+        }
+
+        .history-item.hapus {
+            border-left-color: var(--danger);
+        }
+
+        .history-item.edit {
+            border-left-color: var(--warning);
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-nama {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .history-waktu {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .history-aksi-item {
+            display: flex;
+            gap: 8px;
+        }
+
+        .history-hapus-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(214, 48, 49, 0.1);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .history-hapus-btn:hover {
+            background-color: rgba(214, 48, 49, 0.3);
+            transform: scale(1.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-btn {
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 10px;
+            width: 70px;
+        }
+
+        .footer-btn.active {
+            color: var(--primary);
+            background-color: rgba(108, 92, 231, 0.1);
+        }
+
+        .footer-btn i {
+            font-size: 1.2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive untuk HP */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .waktu-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .waktu-actions {
+                align-self: flex-end;
+            }
+            
+            .history-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .history-actions {
+                align-self: flex-end;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer {
+                padding: 10px;
+            }
+            
+            .footer-btn {
+                width: 60px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Animasi untuk item baru */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .new-item {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* Loading effect */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Status badge untuk riwayat */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-tambah {
+            background-color: rgba(0, 184, 148, 0.2);
+            color: var(--success);
+        }
+
+        .status-edit {
+            background-color: rgba(253, 203, 110, 0.2);
+            color: var(--warning);
+        }
+
+        .status-hapus {
+            background-color: rgba(214, 48, 49, 0.2);
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> OtitsPlaystation</h1>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Halaman Utama (Daftar Sisa Waktu) -->
+        <div id="homePage" class="page active">
+            <div class="card">
+                <h2><i class="fas fa-clock"></i> Sisa Waktu Aktif</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSisa">0</div>
+                        <div class="stat-label">Total Sisa Waktu</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalPemain">0</div>
+                        <div class="stat-label">Pemain Aktif</div>
+                    </div>
+                </div>
+                
+                <div id="sisaWaktuList" class="sisa-waktu-list">
+                    <!-- Daftar sisa waktu akan ditampilkan di sini -->
+                    <div class="empty-state" id="emptySisa">
+                        <i class="fas fa-clock"></i>
+                        <p>Belum ada sisa waktu tersimpan.</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Tambahkan sisa waktu dari pemain yang sudah berhenti main.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="history-section">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> Riwayat Terbaru</h3>
+                    <div class="history-actions">
+                        <button class="history-btn" id="hapusRiwayatTerbaruBtn">
+                            <i class="fas fa-trash"></i> Hapus Terbaru
+                        </button>
+                        <button class="history-btn" id="lihatSemuaRiwayatBtn">
+                            <i class="fas fa-list"></i> Lihat Semua
+                        </button>
+                    </div>
+                </div>
+                <div id="historyList">
+                    <!-- Riwayat akan ditampilkan di sini -->
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-history"></i>
+                        <p>Belum ada riwayat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Tambah Data -->
+        <div id="addPage" class="page">
+            <div class="card">
+                <h2><i class="fas fa-user-plus"></i> Tambah Sisa Waktu</h2>
+                
+                <div class="input-group">
+                    <label for="playerName">Nama Pemain</label>
+                    <select id="playerName">
+                        <option value="">Pilih nama pemain</option>
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="newPlayerName">Atau nama baru:</label>
+                    <input type="text" id="newPlayerName" placeholder="Masukkan nama pemain baru">
+                </div>
+                
+                <div class="input-group">
+                    <label for="sisaWaktu">Sisa Waktu (menit)</label>
+                    <input type="number" id="sisaWaktu" placeholder="Masukkan sisa waktu dalam menit" min="1" max="240" value="30">
+                    
+                    <div class="time-buttons">
+                        <button class="time-btn" data-time="10">10m</button>
+                        <button class="time-btn" data-time="20">20m</button>
+                        <button class="time-btn" data-time="30">30m</button>
+                        <button class="time-btn" data-time="45">45m</button>
+                        <button class="time-btn" data-time="60">60m</button>
+                        <button class="time-btn" data-time="90">90m</button>
+                        <button class="time-btn" data-time="120">120m</button>
+                        <button class="time-btn" data-time="180">180m</button>
+                        <button class="time-btn" data-time="240">240m</button>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>
+                        <input type="checkbox" id="isLangganan">
+                        <span style="margin-left: 8px;">Pemain Langganan</span>
+                    </label>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" id="simpanBtn">
+                        <i class="fas fa-save"></i> Simpan Sisa Waktu
+                    </button>
+                    <button class="btn btn-warning" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Riwayat Lengkap -->
+        <div id="historyPage" class="page">
+            <div class="card">
+                <div class="history-header">
+                    <h2><i class="fas fa-history"></i> Semua Riwayat</h2>
+                    <div class="history-actions">
+                        <button class="btn btn-danger" id="hapusSemuaRiwayatBtn">
+                            <i class="fas fa-trash"></i> Hapus Semua
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="fullHistoryList">
+                    <!-- Semua riwayat akan ditampilkan di sini -->
+                </div>
+                
+                <div class="button-group" style="margin-top: 20px;">
+                    <button class="btn btn-info" id="kembaliDariRiwayatBtn">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Home
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Pengaturan -->
+        <div id="settingsPage" class="page">
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Pengaturan</h2>
+                
+                <div class="input-group">
+                    <h3>Daftar Pemain</h3>
+                    <div id="playerList">
+                        <!-- Daftar pemain akan ditampilkan di sini -->
+                    </div>
+                    <button class="btn btn-success" id="tambahPemainBtn" style="margin-top: 15px;">
+                        <i class="fas fa-plus"></i> Tambah Pemain Baru
+                    </button>
+                </div>
+                
+                <div class="input-group">
+                    <h3>Manajemen Data</h3>
+                    <div class="button-group">
+                        <button class="btn btn-danger" id="hapusSemuaBtn">
+                            <i class="fas fa-trash"></i> Hapus Semua Data
+                        </button>
+                        <button class="btn btn-warning" id="resetDataBtn">
+                            <i class="fas fa-broom"></i> Reset ke Default
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Edit -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Edit Sisa Waktu</h3>
+                    <button class="close-modal" id="closeEditModal">&times;</button>
+                </div>
+                
+                <div class="input-group">
+                    <label for="editPlayerName">Nama Pemain</label>
+                    <input type="text" id="editPlayerName" disabled>
+                </div>
+                
+                <div class="input-group">
+                    <label for="editSisaWaktu">Sisa Waktu (menit)</label>
+                    <input type="number" id="editSisaWaktu" min="1" max="240">
+                </div>
+                
+                <div class="input-group">
+                    <label>
+                        <input type="checkbox" id="editIsLangganan">
+                        <span style="margin-left: 8px;">Pemain Langganan</span>
+                    </label>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" id="updateBtn">
+                        <i class="fas fa-check"></i> Update
+                    </button>
+                    <button class="btn btn-danger" id="hapusBtn">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Navigasi -->
+        <div class="footer">
+            <button class="footer-btn active" data-page="homePage">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="footer-btn" data-page="addPage">
+                <i class="fas fa-plus-circle"></i>
+                <span>Tambah</span>
+            </button>
+            <button class="footer-btn" data-page="settingsPage">
+                <i class="fas fa-cog"></i>
+                <span>Setting</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data dan state aplikasi
+        let sisaWaktuData = [];
+        let historyData = [];
+        let players = ["Rafa", "Adit", "Budi", "Caca", "Dodi", "Eka", "Fajar", "Galang"];
+        let langgananPlayers = ["Rafa", "Satria", "Budi"];
+        let editingId = null;
+
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const playerNameSelect = document.getElementById('playerName');
+        const newPlayerNameInput = document.getElementById('newPlayerName');
+        const sisaWaktuInput = document.getElementById('sisaWaktu');
+        const isLanggananCheckbox = document.getElementById('isLangganan');
+        const simpanBtn = document.getElementById('simpanBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const sisaWaktuList = document.getElementById('sisaWaktuList');
+        const emptySisa = document.getElementById('emptySisa');
+        const historyList = document.getElementById('historyList');
+        const fullHistoryList = document.getElementById('fullHistoryList');
+        const totalSisaElement = document.getElementById('totalSisa');
+        const totalPemainElement = document.getElementById('totalPemain');
+        const playerListElement = document.getElementById('playerList');
+        const tambahPemainBtn = document.getElementById('tambahPemainBtn');
+        const hapusSemuaBtn = document.getElementById('hapusSemuaBtn');
+        const resetDataBtn = document.getElementById('resetDataBtn');
+        const editModal = document.getElementById('editModal');
+        const closeEditModal = document.getElementById('closeEditModal');
+        const editPlayerName = document.getElementById('editPlayerName');
+        const editSisaWaktu = document.getElementById('editSisaWaktu');
+        const editIsLangganan = document.getElementById('editIsLangganan');
+        const updateBtn = document.getElementById('updateBtn');
+        const hapusBtn = document.getElementById('hapusBtn');
+        const footerBtns = document.querySelectorAll('.footer-btn');
+        const pages = document.querySelectorAll('.page');
+        const timeButtons = document.querySelectorAll('.time-btn');
+        const hapusRiwayatTerbaruBtn = document.getElementById('hapusRiwayatTerbaruBtn');
+        const lihatSemuaRiwayatBtn = document.getElementById('lihatSemuaRiwayatBtn');
+        const hapusSemuaRiwayatBtn = document.getElementById('hapusSemuaRiwayatBtn');
+        const kembaliDariRiwayatBtn = document.getElementById('kembaliDariRiwayatBtn');
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+
+        function initApp() {
+            // Load data dari localStorage
+            loadData();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Render data awal
+            renderPlayerOptions();
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            renderPlayerList();
+        }
+
+        function setupEventListeners() {
+            // Toggle tema gelap/terang
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Tombol simpan sisa waktu
+            simpanBtn.addEventListener('click', simpanSisaWaktu);
+            
+            // Tombol reset form
+            resetBtn.addEventListener('click', resetForm);
+            
+            // Tombol waktu cepat
+            timeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const waktu = this.getAttribute('data-time');
+                    sisaWaktuInput.value = waktu;
+                    
+                    // Highlight tombol yang aktif
+                    timeButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Navigasi footer
+            footerBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // Update active class
+                    footerBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Tampilkan halaman yang sesuai
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(pageId).classList.add('active');
+                });
+            });
+            
+            // Tombol hapus riwayat terbaru
+            hapusRiwayatTerbaruBtn.addEventListener('click', hapusRiwayatTerbaru);
+            
+            // Tombol lihat semua riwayat
+            lihatSemuaRiwayatBtn.addEventListener('click', () => {
+                // Tampilkan halaman riwayat lengkap
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById('historyPage').classList.add('active');
+                renderFullHistory();
+            });
+            
+            // Tombol kembali dari riwayat
+            kembaliDariRiwayatBtn.addEventListener('click', () => {
+                // Kembali ke home
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById('homePage').classList.add('active');
+                footerBtns.forEach(b => b.classList.remove('active'));
+                document.querySelector('.footer-btn[data-page="homePage"]').classList.add('active');
+            });
+            
+            // Tombol hapus semua riwayat
+            hapusSemuaRiwayatBtn.addEventListener('click', hapusSemuaRiwayat);
+            
+            // Tombol tambah pemain di pengaturan
+            tambahPemainBtn.addEventListener('click', tambahPemainBaru);
+            
+            // Tombol hapus semua data
+            hapusSemuaBtn.addEventListener('click', hapusSemuaData);
+            
+            // Tombol reset ke default
+            resetDataBtn.addEventListener('click', resetKeDefault);
+            
+            // Modal edit
+            closeEditModal.addEventListener('click', () => {
+                editModal.style.display = 'none';
+            });
+            
+            // Tombol update di modal
+            updateBtn.addEventListener('click', updateSisaWaktu);
+            
+            // Tombol hapus di modal
+            hapusBtn.addEventListener('click', hapusSisaWaktu);
+            
+            // Klik di luar modal untuk menutup
+            window.addEventListener('click', (e) => {
+                if (e.target === editModal) {
+                    editModal.style.display = 'none';
+                }
+            });
+            
+            // Enter untuk menyimpan
+            newPlayerNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    simpanSisaWaktu();
+                }
+            });
+            
+            sisaWaktuInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    simpanSisaWaktu();
+                }
+            });
+        }
+
+        function loadData() {
+            // Load data dari localStorage
+            const savedPlayers = localStorage.getItem('psRentalPlayers');
+            const savedLangganan = localStorage.getItem('psRentalLangganan');
+            const savedSisaWaktu = localStorage.getItem('psRentalSisaWaktu');
+            const savedHistory = localStorage.getItem('psRentalHistory');
+            
+            if (savedPlayers) players = JSON.parse(savedPlayers);
+            if (savedLangganan) langgananPlayers = JSON.parse(savedLangganan);
+            if (savedSisaWaktu) sisaWaktuData = JSON.parse(savedSisaWaktu) || [];
+            if (savedHistory) historyData = JSON.parse(savedHistory) || [];
+            
+            // Load tema
+            const savedTheme = localStorage.getItem('psRentalTheme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        function saveData() {
+            // Simpan data ke localStorage
+            localStorage.setItem('psRentalPlayers', JSON.stringify(players));
+            localStorage.setItem('psRentalLangganan', JSON.stringify(langgananPlayers));
+            localStorage.setItem('psRentalSisaWaktu', JSON.stringify(sisaWaktuData));
+            localStorage.setItem('psRentalHistory', JSON.stringify(historyData));
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('psRentalTheme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.setItem('psRentalTheme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        }
+
+        function renderPlayerOptions() {
+            // Kosongkan select
+            playerNameSelect.innerHTML = '<option value="">Pilih nama pemain</option>';
+            
+            // Tambahkan opsi pemain yang ada
+            players.forEach(player => {
+                const option = document.createElement('option');
+                option.value = player;
+                option.textContent = player;
+                playerNameSelect.appendChild(option);
+            });
+        }
+
+        function simpanSisaWaktu() {
+            let playerName = playerNameSelect.value;
+            let sisaWaktu = parseInt(sisaWaktuInput.value);
+            const isLangganan = isLanggananCheckbox.checked;
+            
+            // Validasi input
+            if (!playerName && !newPlayerNameInput.value.trim()) {
+                alert('Pilih nama pemain atau masukkan nama baru!');
+                return;
+            }
+            
+            if (!sisaWaktu || sisaWaktu < 1 || sisaWaktu > 240) {
+                alert('Masukkan sisa waktu antara 1-240 menit!');
+                sisaWaktuInput.focus();
+                return;
+            }
+            
+            // Jika menggunakan nama baru
+            if (!playerName && newPlayerNameInput.value.trim()) {
+                playerName = newPlayerNameInput.value.trim();
+                
+                // Tambahkan ke daftar pemain jika belum ada
+                if (!players.includes(playerName)) {
+                    players.push(playerName);
+                }
+            }
+            
+            // Tambahkan ke langganan jika dicentang
+            if (isLangganan && !langgananPlayers.includes(playerName)) {
+                langgananPlayers.push(playerName);
+            }
+            
+            // Buat ID unik
+            const id = Date.now();
+            
+            // Tambahkan ke data sisa waktu
+            const newData = {
+                id: id,
+                playerName: playerName,
+                sisaWaktu: sisaWaktu,
+                isLangganan: isLangganan,
+                tanggal: new Date().toISOString()
+            };
+            
+            sisaWaktuData.push(newData);
+            
+            // Tambahkan ke riwayat
+            const historyEntry = {
+                id: id,
+                playerName: playerName,
+                sisaWaktu: sisaWaktu,
+                isLangganan: isLangganan,
+                tanggal: new Date().toISOString(),
+                jenis: 'tambah'
+            };
+            
+            historyData.unshift(historyEntry);
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            renderPlayerOptions();
+            renderPlayerList();
+            
+            // Reset form
+            resetForm();
+            
+            // Tampilkan notifikasi
+            showNotification(`Sisa waktu ${sisaWaktu} menit untuk ${playerName} berhasil disimpan!`);
+            
+            // Kembali ke halaman home
+            footerBtns.forEach(b => b.classList.remove('active'));
+            document.querySelector('.footer-btn[data-page="homePage"]').classList.add('active');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('homePage').classList.add('active');
+        }
+
+        function resetForm() {
+            playerNameSelect.value = '';
+            newPlayerNameInput.value = '';
+            sisaWaktuInput.value = '30';
+            isLanggananCheckbox.checked = false;
+            
+            // Reset highlight tombol waktu
+            timeButtons.forEach(btn => btn.classList.remove('active'));
+        }
+
+        function renderSisaWaktuList() {
+            // Kosongkan list
+            sisaWaktuList.innerHTML = '';
+            
+            // Tampilkan pesan jika tidak ada data
+            if (sisaWaktuData.length === 0) {
+                emptySisa.style.display = 'block';
+                sisaWaktuList.appendChild(emptySisa);
+                return;
+            }
+            
+            emptySisa.style.display = 'none';
+            
+            // Urutkan berdasarkan waktu terbaru
+            const sortedData = [...sisaWaktuData].sort((a, b) => b.id - a.id);
+            
+            // Render setiap item
+            sortedData.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'waktu-item new-item';
+                
+                itemElement.innerHTML = `
+                    <div class="waktu-info">
+                        <div class="waktu-nama">
+                            ${item.playerName}
+                            ${item.isLangganan ? '<span class="waktu-langganan">Langganan</span>' : ''}
+                        </div>
+                        <div class="waktu-detail">
+                            <span><i class="fas fa-clock"></i> ${item.sisaWaktu} menit</span>
+                            <span><i class="fas fa-calendar"></i> ${formatDate(item.tanggal)}</span>
+                        </div>
+                    </div>
+                    <div class="waktu-actions">
+                        <button class="action-btn action-edit" data-id="${item.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn action-delete" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                sisaWaktuList.appendChild(itemElement);
+            });
+            
+            // Tambahkan event listener untuk tombol edit/hapus
+            document.querySelectorAll('.action-edit').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    bukaModalEdit(id);
+                });
+            });
+            
+            document.querySelectorAll('.action-delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    konfirmasiHapus(id);
+                });
+            });
+        }
+
+        function renderHistory() {
+            // Kosongkan list
+            historyList.innerHTML = '';
+            
+            // Tampilkan pesan jika tidak ada data
+            if (historyData.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-history"></i>
+                        <p>Belum ada riwayat.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Ambil 5 riwayat terbaru
+            const recentHistory = historyData.slice(0, 5);
+            
+            // Render setiap item
+            recentHistory.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = `history-item ${item.jenis}`;
+                itemElement.setAttribute('data-index', index);
+                
+                const actionText = item.jenis === 'tambah' ? 'Ditambahkan' : 
+                                 item.jenis === 'update' ? 'Diupdate' : 
+                                 item.jenis === 'hapus' ? 'Dihapus' : '';
+                
+                const statusClass = item.jenis === 'tambah' ? 'status-tambah' : 
+                                  item.jenis === 'update' ? 'status-edit' : 
+                                  'status-hapus';
+                
+                const statusText = item.jenis === 'tambah' ? 'Tambah' : 
+                                 item.jenis === 'update' ? 'Edit' : 
+                                 'Hapus';
+                
+                itemElement.innerHTML = `
+                    <div class="history-info">
+                        <div class="history-nama">
+                            ${item.playerName}
+                            ${item.isLangganan ? '<span class="waktu-langganan">Langganan</span>' : ''}
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="history-waktu">
+                            ${actionText} ${item.sisaWaktu} menit - ${formatDate(item.tanggal)}
+                        </div>
+                    </div>
+                    <div class="history-aksi-item">
+                        <button class="history-hapus-btn" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                
+                historyList.appendChild(itemElement);
+            });
+            
+            // Tambahkan event listener untuk tombol hapus riwayat
+            document.querySelectorAll('.history-hapus-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    hapusRiwayatByIndex(index);
+                });
+            });
+        }
+
+        function renderFullHistory() {
+            // Kosongkan list
+            fullHistoryList.innerHTML = '';
+            
+            // Tampilkan pesan jika tidak ada data
+            if (historyData.length === 0) {
+                fullHistoryList.innerHTML = `
+                    <div class="empty-state" style="padding: 40px;">
+                        <i class="fas fa-history"></i>
+                        <p>Belum ada riwayat.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render semua riwayat
+            historyData.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = `history-item ${item.jenis}`;
+                itemElement.setAttribute('data-index', index);
+                
+                const actionText = item.jenis === 'tambah' ? 'Ditambahkan' : 
+                                 item.jenis === 'update' ? 'Diupdate' : 
+                                 item.jenis === 'hapus' ? 'Dihapus' : '';
+                
+                const statusClass = item.jenis === 'tambah' ? 'status-tambah' : 
+                                  item.jenis === 'update' ? 'status-edit' : 
+                                  'status-hapus';
+                
+                const statusText = item.jenis === 'tambah' ? 'Tambah' : 
+                                 item.jenis === 'update' ? 'Edit' : 
+                                 'Hapus';
+                
+                itemElement.innerHTML = `
+                    <div class="history-info">
+                        <div class="history-nama">
+                            ${item.playerName}
+                            ${item.isLangganan ? '<span class="waktu-langganan">Langganan</span>' : ''}
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="history-waktu">
+                            ${actionText} ${item.sisaWaktu} menit - ${formatDate(item.tanggal)}
+                        </div>
+                    </div>
+                    <div class="history-aksi-item">
+                        <button class="history-hapus-btn" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                
+                fullHistoryList.appendChild(itemElement);
+            });
+            
+            // Tambahkan event listener untuk tombol hapus riwayat
+            document.querySelectorAll('.history-hapus-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    hapusRiwayatByIndex(index);
+                });
+            });
+        }
+
+        function hapusRiwayatTerbaru() {
+            if (historyData.length === 0) {
+                alert('Tidak ada riwayat untuk dihapus!');
+                return;
+            }
+            
+            if (!confirm('Hapus riwayat terbaru?')) return;
+            
+            // Hapus riwayat terbaru (index 0)
+            const removedItem = historyData.shift();
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderHistory();
+            
+            // Jika sedang di halaman riwayat lengkap, update juga
+            if (document.getElementById('historyPage').classList.contains('active')) {
+                renderFullHistory();
+            }
+            
+            showNotification(`Riwayat terbaru berhasil dihapus!`);
+        }
+
+        function hapusRiwayatByIndex(index) {
+            if (index < 0 || index >= historyData.length) return;
+            
+            if (!confirm('Hapus riwayat ini?')) return;
+            
+            // Hapus riwayat pada index tertentu
+            historyData.splice(index, 1);
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderHistory();
+            
+            // Jika sedang di halaman riwayat lengkap, update juga
+            if (document.getElementById('historyPage').classList.contains('active')) {
+                renderFullHistory();
+            }
+            
+            showNotification(`Riwayat berhasil dihapus!`);
+        }
+
+        function hapusSemuaRiwayat() {
+            if (historyData.length === 0) {
+                alert('Tidak ada riwayat untuk dihapus!');
+                return;
+            }
+            
+            if (!confirm('Hapus SEMUA riwayat? Tindakan ini tidak dapat dibatalkan!')) return;
+            
+            // Hapus semua riwayat
+            historyData = [];
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderHistory();
+            renderFullHistory();
+            
+            showNotification(`Semua riwayat berhasil dihapus!`);
+        }
+
+        function renderStats() {
+            // Hitung total sisa waktu
+            const totalSisa = sisaWaktuData.reduce((sum, item) => sum + item.sisaWaktu, 0);
+            
+            // Hitung total pemain
+            const totalPemain = sisaWaktuData.length;
+            
+            // Update elemen
+            totalSisaElement.textContent = totalSisa;
+            totalPemainElement.textContent = totalPemain;
+        }
+
+        function renderPlayerList() {
+            // Kosongkan list
+            playerListElement.innerHTML = '';
+            
+            // Render setiap pemain
+            players.forEach(player => {
+                const isLangganan = langgananPlayers.includes(player);
+                
+                const playerElement = document.createElement('div');
+                playerElement.className = 'waktu-item';
+                playerElement.style.marginBottom = '10px';
+                playerElement.style.padding = '12px';
+                
+                playerElement.innerHTML = `
+                    <div class="waktu-info">
+                        <div class="waktu-nama">
+                            ${player}
+                            ${isLangganan ? '<span class="waktu-langganan">Langganan</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="waktu-actions">
+                        <button class="action-btn action-delete" data-player="${player}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                playerListElement.appendChild(playerElement);
+            });
+            
+            // Tambahkan event listener untuk tombol hapus pemain
+            document.querySelectorAll('#playerList .action-delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const playerName = this.getAttribute('data-player');
+                    hapusPemain(playerName);
+                });
+            });
+        }
+
+        function bukaModalEdit(id) {
+            const data = sisaWaktuData.find(item => item.id === id);
+            
+            if (!data) return;
+            
+            editingId = id;
+            editPlayerName.value = data.playerName;
+            editSisaWaktu.value = data.sisaWaktu;
+            editIsLangganan.checked = data.isLangganan;
+            
+            editModal.style.display = 'flex';
+        }
+
+        function updateSisaWaktu() {
+            if (editingId === null) return;
+            
+            const dataIndex = sisaWaktuData.findIndex(item => item.id === editingId);
+            
+            if (dataIndex === -1) return;
+            
+            const oldData = sisaWaktuData[dataIndex];
+            const newSisaWaktu = parseInt(editSisaWaktu.value);
+            const newIsLangganan = editIsLangganan.checked;
+            
+            if (!newSisaWaktu || newSisaWaktu < 1 || newSisaWaktu > 240) {
+                alert('Masukkan sisa waktu antara 1-240 menit!');
+                return;
+            }
+            
+            // Update data
+            sisaWaktuData[dataIndex].sisaWaktu = newSisaWaktu;
+            sisaWaktuData[dataIndex].isLangganan = newIsLangganan;
+            
+            // Update daftar langganan
+            if (newIsLangganan && !langgananPlayers.includes(oldData.playerName)) {
+                langgananPlayers.push(oldData.playerName);
+            } else if (!newIsLangganan && langgananPlayers.includes(oldData.playerName)) {
+                langgananPlayers = langgananPlayers.filter(p => p !== oldData.playerName);
+            }
+            
+            // Tambahkan ke riwayat
+            const historyEntry = {
+                id: editingId,
+                playerName: oldData.playerName,
+                sisaWaktu: newSisaWaktu,
+                isLangganan: newIsLangganan,
+                tanggal: new Date().toISOString(),
+                jenis: 'update'
+            };
+            
+            historyData.unshift(historyEntry);
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            renderPlayerList();
+            
+            // Tutup modal
+            editModal.style.display = 'none';
+            editingId = null;
+            
+            // Tampilkan notifikasi
+            showNotification(`Sisa waktu untuk ${oldData.playerName} berhasil diupdate!`);
+        }
+
+        function hapusSisaWaktu() {
+            if (editingId === null) return;
+            
+            if (!confirm('Hapus data sisa waktu ini?')) return;
+            
+            const dataIndex = sisaWaktuData.findIndex(item => item.id === editingId);
+            
+            if (dataIndex === -1) return;
+            
+            const data = sisaWaktuData[dataIndex];
+            
+            // Tambahkan ke riwayat
+            const historyEntry = {
+                id: editingId,
+                playerName: data.playerName,
+                sisaWaktu: data.sisaWaktu,
+                isLangganan: data.isLangganan,
+                tanggal: new Date().toISOString(),
+                jenis: 'hapus'
+            };
+            
+            historyData.unshift(historyEntry);
+            
+            // Hapus dari data
+            sisaWaktuData.splice(dataIndex, 1);
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            
+            // Tutup modal
+            editModal.style.display = 'none';
+            editingId = null;
+            
+            // Tampilkan notifikasi
+            showNotification(`Sisa waktu untuk ${data.playerName} berhasil dihapus!`);
+        }
+
+        function konfirmasiHapus(id) {
+            if (!confirm('Hapus data sisa waktu ini?')) return;
+            
+            const dataIndex = sisaWaktuData.findIndex(item => item.id === id);
+            
+            if (dataIndex === -1) return;
+            
+            const data = sisaWaktuData[dataIndex];
+            
+            // Tambahkan ke riwayat
+            const historyEntry = {
+                id: id,
+                playerName: data.playerName,
+                sisaWaktu: data.sisaWaktu,
+                isLangganan: data.isLangganan,
+                tanggal: new Date().toISOString(),
+                jenis: 'hapus'
+            };
+            
+            historyData.unshift(historyEntry);
+            
+            // Hapus dari data
+            sisaWaktuData.splice(dataIndex, 1);
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            
+            // Tampilkan notifikasi
+            showNotification(`Sisa waktu untuk ${data.playerName} berhasil dihapus!`);
+        }
+
+        function tambahPemainBaru() {
+            const namaPemain = prompt('Masukkan nama pemain baru:');
+            
+            if (!namaPemain || namaPemain.trim() === '') {
+                return;
+            }
+            
+            const nama = namaPemain.trim();
+            
+            if (players.includes(nama)) {
+                alert('Pemain sudah ada dalam daftar!');
+                return;
+            }
+            
+            players.push(nama);
+            
+            // Tanya apakah pemain langganan
+            if (confirm('Apakah pemain ini langganan?')) {
+                langgananPlayers.push(nama);
+            }
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderPlayerOptions();
+            renderPlayerList();
+            
+            showNotification(`Pemain ${nama} berhasil ditambahkan!`);
+        }
+
+        function hapusPemain(playerName) {
+            if (!confirm(`Hapus pemain ${playerName} dari daftar?`)) return;
+            
+            // Hapus dari daftar pemain
+            players = players.filter(p => p !== playerName);
+            
+            // Hapus dari daftar langganan jika ada
+            langgananPlayers = langgananPlayers.filter(p => p !== playerName);
+            
+            // Hapus data sisa waktu pemain ini
+            sisaWaktuData = sisaWaktuData.filter(item => item.playerName !== playerName);
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderPlayerOptions();
+            renderPlayerList();
+            renderSisaWaktuList();
+            renderStats();
+            
+            showNotification(`Pemain ${playerName} berhasil dihapus!`);
+        }
+
+        function hapusSemuaData() {
+            if (!confirm('Hapus SEMUA data termasuk sisa waktu, riwayat, dan daftar pemain? Tindakan ini tidak dapat dibatalkan!')) return;
+            
+            sisaWaktuData = [];
+            historyData = [];
+            players = ["Rafa", "Adit", "Budi", "Caca", "Dodi", "Eka", "Fajar", "Galang"];
+            langgananPlayers = ["Rafa", "Adit", "Budi"];
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            renderPlayerOptions();
+            renderPlayerList();
+            
+            showNotification('Semua data berhasil dihapus!');
+        }
+
+        function resetKeDefault() {
+            if (!confirm('Reset semua data ke pengaturan default? Data saat ini akan dihapus.')) return;
+            
+            sisaWaktuData = [];
+            historyData = [];
+            players = ["Rafa", "Adit", "Budi", "Caca", "Dodi", "Eka", "Fajar", "Galang"];
+            langgananPlayers = ["Rafa", "Adit", "Budi"];
+            
+            // Reset tema
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('psRentalTheme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            
+            // Simpan data
+            saveData();
+            
+            // Update tampilan
+            renderSisaWaktuList();
+            renderHistory();
+            renderStats();
+            renderPlayerOptions();
+            renderPlayerList();
+            
+            showNotification('Data berhasil direset ke default!');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function showNotification(message) {
+            // Buat elemen notifikasi
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideInRight 0.3s ease;
+                font-weight: 500;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Hapus notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // Tambahkan keyframe animasi
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
